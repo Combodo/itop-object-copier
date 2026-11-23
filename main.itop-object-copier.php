@@ -663,7 +663,7 @@ class iTopObjectCopier implements iPopupMenuExtension, iObjectCopierActionProvid
 					$aContext['current_contact_friendlyname'] = UserRights::GetUserFriendlyName();
 					$aContext['current_date'] = date('Y-m-d');
 					$aContext['current_time'] = date('H:i:s');
-					$sValue = MetaModel::ApplyParams($sRawValue, $aContext);
+					$sValue = MetaModel::ApplyParams($sRawValue, $aContext, defined('MetaModel::APPLY_PARAMS_SANITIZE_NONE') ? MetaModel::APPLY_PARAMS_SANITIZE_NONE : null);
 					$this->SetAtt($oObjectToWrite, $sAttCode, $sValue);
 				}
 				break;
@@ -676,7 +676,7 @@ class iTopObjectCopier implements iPopupMenuExtension, iObjectCopierActionProvid
 					$aContext = $oObjectToRead->ToArgs('this');
 					$aContext['current_contact_id'] = UserRights::GetContactId();
 					$aContext['current_contact_friendlyname'] = UserRights::GetUserFriendlyName();
-					$sAddendum = MetaModel::ApplyParams($sRawAddendum, $aContext);
+					$sAddendum = MetaModel::ApplyParams($sRawAddendum, $aContext, defined('MetaModel::APPLY_PARAMS_SANITIZE_NONE') ? MetaModel::APPLY_PARAMS_SANITIZE_NONE : null);
 					$this->SetAtt($oObjectToWrite, $sAttCode, $this->GetAtt($oObjectToWrite, $sAttCode).$sAddendum);
 				}
 				break;
